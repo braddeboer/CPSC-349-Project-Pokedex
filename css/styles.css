@@ -1,0 +1,291 @@
+:root {
+  --shell: #c8312b;
+  --shell-dark: #8f1d1a;
+  --screen: #cfe8d5;
+  --screen-ink: #1d3a2a;
+  --panel: #f3efe6;
+  --ink: #22201c;
+  --accent: #2f6fdb;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.hidden { display: none; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px;
+  background: #2b2a33;
+  font-family: "Rubik", system-ui, sans-serif;
+  color: var(--ink);
+}
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* Shared lens (the big blue light) */
+.lens {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #9cc8ff, var(--accent) 60%, #123a85);
+  border: 4px solid #fff;
+  padding: 0;
+  flex: none;
+}
+
+/* Yellow buttons */
+.btn {
+  font: inherit;
+  font-weight: 500;
+  padding: 10px 16px;
+  border: 3px solid var(--shell-dark);
+  border-radius: 10px;
+  background: #ffd84a;
+  color: var(--ink);
+  cursor: pointer;
+}
+.btn:hover { background: #ffe37d; }
+.btn:disabled { opacity: .6; cursor: default; }
+
+/* ================= Stage + cover ================= */
+
+/* The stage is exactly the Pokédex's size; the cover is laid over it. */
+.stage {
+  position: relative;
+  width: min(920px, 100%);
+  perspective: 2000px;
+}
+
+.cover {
+  position: absolute; inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 38px 28px 26px;
+  font: inherit;
+  color: #fff;
+  background: var(--shell);
+  border: 4px solid var(--shell-dark);
+  border-radius: 22px;
+  box-shadow: 0 10px 0 var(--shell-dark);
+  cursor: pointer;
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  transition: transform .9s cubic-bezier(.55, .1, .25, 1);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.cover:hover { transform: rotateX(6deg); }
+.stage.open .cover { transform: rotateX(160deg); }
+
+/* The hinge */
+.cover::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 16px;
+  height: 6px;
+  background: var(--shell-dark);
+  border-radius: 3px;
+}
+
+.cover-top {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.lens.big { width: 84px; height: 84px; border-width: 6px; }
+.lights { display: flex; gap: 8px; align-self: flex-start; }
+.lights i {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  border: 2px solid var(--shell-dark);
+}
+
+.plate {
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 12px 36px;
+  background: var(--shell-dark);
+  border-radius: 14px;
+}
+.hint {
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: #ffd84a;
+  color: var(--ink);
+  border: 3px solid var(--shell-dark);
+  animation: nudge 1.8s ease-in-out infinite;
+}
+.cover:hover .hint { background: #ffe37d; }
+@keyframes nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+/* ================= Main Pokédex ================= */
+
+.dex {
+  width: 100%;
+  background: var(--shell);
+  border: 4px solid var(--shell-dark);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: 0 10px 0 var(--shell-dark);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+button.lens { cursor: pointer; }
+.top h1 { margin: 0; color: #fff; font-size: 1.5rem; font-weight: 700; letter-spacing: .5px; }
+.search { margin-left: auto; display: flex; gap: 8px; }
+.search input {
+  font: inherit;
+  padding: 10px 12px;
+  border: 3px solid var(--shell-dark);
+  border-radius: 10px;
+  width: min(240px, 42vw);
+  background: #fff;
+}
+
+.body { display: grid; grid-template-columns: 1fr 1.3fr; gap: 18px; }
+
+.screen {
+  background: var(--screen);
+  color: var(--screen-ink);
+  border: 4px solid var(--shell-dark);
+  border-radius: var(--radius);
+  padding: 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  box-shadow: inset 0 0 24px rgba(29, 58, 42, .25);
+}
+.screen img { max-width: 100%; max-height: 180px; image-rendering: pixelated; }
+.screen h2 { margin: 12px 0 2px; font-size: 1.6rem; text-transform: capitalize; }
+.num { margin: 0 0 12px; opacity: .75; }
+.types { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+.chip {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--screen-ink);
+  color: var(--screen);
+  font-size: .85rem;
+  text-transform: capitalize;
+}
+.msg { margin: 0; font-size: 1.05rem; }
+.msg.error { color: #8f1d1a; font-weight: 500; }
+
+.info {
+  background: var(--panel);
+  border: 4px solid var(--shell-dark);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 320px;
+}
+.info h3 { margin: 0 0 6px; font-size: 1rem; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; }
+.stats div { background: #fff; border-radius: 10px; padding: 10px; border: 2px solid #d9d2c1; }
+.stats dt { font-size: .8rem; opacity: .7; }
+.stats dd { margin: 2px 0 0; font-weight: 700; font-size: 1.15rem; }
+
+/* Pokédex entry */
+.entry {
+  background: #fff;
+  border: 2px solid #d9d2c1;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.entry-head h3 { margin: 0; }
+.entry select {
+  font: inherit;
+  font-size: .8rem;
+  padding: 4px 8px;
+  max-width: 100%;
+  border: 2px solid #d9d2c1;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--ink);
+}
+.entry p { margin: 0; line-height: 1.55; }
+
+/* Base stats */
+.bars { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; }
+.bar {
+  display: grid;
+  grid-template-columns: 58px 1fr 28px;
+  align-items: center;
+  gap: 8px;
+  font-size: .8rem;
+}
+.bar b { text-align: right; }
+.track { height: 8px; background: #e4dece; border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; background: var(--accent); border-radius: 999px; }
+
+/* Abilities */
+.abilities { display: flex; flex-wrap: wrap; gap: 6px; }
+.ability {
+  background: #fff;
+  border: 2px solid #d9d2c1;
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: .85rem;
+  text-transform: capitalize;
+}
+
+/* Moves: collapsed by default, short scroll area when open */
+.moves-box { border-top: 2px solid #d9d2c1; padding-top: 10px; }
+.moves-box summary { cursor: pointer; font-weight: 500; font-size: 1rem; }
+.moves {
+  list-style: none;
+  margin: 10px 0 0; padding: 0;
+  display: flex; flex-wrap: wrap; gap: 5px;
+  max-height: 110px;
+  overflow-y: auto;
+}
+.moves li {
+  background: #fff;
+  border: 2px solid #d9d2c1;
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-size: .78rem;
+  text-transform: capitalize;
+}
+
+@media (max-width: 720px) {
+  .top { flex-wrap: wrap; }
+  .search { margin-left: 0; width: 100%; }
+  .search input { flex: 1; width: auto; }
+  .body { grid-template-columns: 1fr; }
+  .bars { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover { transition: none; }
+  .hint { animation: none; }
+}

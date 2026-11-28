@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokédex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!--
+    The cover sits directly on top of the real Pokédex, so the closed and
+    open states are always exactly the same size. Clicking the cover hinges
+    it up and away to reveal the screen underneath.
+  -->
+  <div class="stage" id="stage">
+
+    <button type="button" class="cover" id="open" aria-label="Open the Pokédex">
+      <span class="cover-top">
+        <span class="lens big"></span>
+        <span class="lights">
+          <i style="--c:#ff5b4d"></i><i style="--c:#ffd84a"></i><i style="--c:#4fd16b"></i>
+        </span>
+      </span>
+      <span class="plate">Pokédex</span>
+      <span class="hint">Click to open</span>
+    </button>
+
+    <main id="dex" class="dex" inert>
+      <div class="top">
+        <button type="button" class="lens" id="close" aria-label="Close Pokédex" title="Close Pokédex"></button>
+        <h1>Pokédex</h1>
+        <form id="search" class="search">
+          <input id="name" type="text" placeholder="Name or number" autocomplete="off" aria-label="Pokémon name or number" required>
+          <button type="submit" id="go" class="btn">Search</button>
+        </form>
+      </div>
+
+      <div class="body">
+        <section class="screen" aria-live="polite">
+          <p class="msg" id="msg">Search for a Pokémon to see its entry.</p>
+          <div id="card" class="hidden">
+            <img id="sprite" alt="">
+            <h2 id="pname"></h2>
+            <p class="num" id="pnum"></p>
+            <div class="types" id="types"></div>
+            <button type="button" id="cry" class="btn">Play cry</button>
+          </div>
+        </section>
+
+        <section class="info">
+          <dl class="stats">
+            <div><dt>Pokédex no.</dt><dd id="s-num">–</dd></div>
+            <div><dt>Height</dt><dd id="s-height">–</dd></div>
+            <div><dt>Weight</dt><dd id="s-weight">–</dd></div>
+          </dl>
+
+          <article class="entry">
+            <div class="entry-head">
+              <h3 id="genus">Pokédex entry</h3>
+              <select id="version" aria-label="Game version" hidden></select>
+            </div>
+            <p id="entry-text">Search for a Pokémon to read its Pokédex entry.</p>
+          </article>
+
+          <div>
+            <h3>Base stats</h3>
+            <div class="bars" id="bars"></div>
+          </div>
+
+          <div>
+            <h3>Abilities</h3>
+            <div class="abilities" id="abilities"></div>
+          </div>
+
+          <details class="moves-box">
+            <summary>Possible moves <span id="move-count"></span></summary>
+            <ul class="moves" id="moves"></ul>
+          </details>
+        </section>
+      </div>
+    </main>
+
+  </div>
+
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
