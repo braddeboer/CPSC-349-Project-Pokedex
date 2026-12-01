@@ -1,11 +1,8 @@
-/*
- * app.js — the front end.
- * Handles the welcome screen, the search form and drawing the results.
- * All data comes from PokeAPI (api.js), loaded before this file.
- */
+//front end code, handles creating the screens and populating them
 (() => {
   const $ = (id) => document.getElementById(id);
 
+  //hols labeling
   const STAT_LABELS = {
     hp: "HP",
     attack: "Attack",
@@ -19,13 +16,12 @@
   let cryUrl = null;
   let currentEntries = [];
 
-  /* ---------- Welcome screen: open and close the Pokédex ---------- */
-
+  //welcome screen code and hinging of the pokedex
   const reduceMotion = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // The cover sits on top of the real Pokédex. Opening swings the cover up
-  // to reveal it; closing swings it back down.
+  // to reveal it; closing swings it back down. Opening and closing the pokedex
   $("open").addEventListener("click", () => {
     $("dex").inert = false;
     $("stage").classList.add("open");
@@ -46,8 +42,7 @@
     $("open").focus();
   });
 
-  /* ---------- Search ---------- */
-
+//pokemon search functionality
   $("search").addEventListener("submit", async (e) => {
     e.preventDefault();
     const query = $("name").value.trim();
@@ -56,6 +51,7 @@
     $("go").disabled = true;
     showMessage("Searching…");
 
+    //if pokemond cannot be found
     try {
       render(await PokeAPI.getPokemon(query));
     } catch (err) {
@@ -72,6 +68,7 @@
     }
   });
 
+  //plays the pokemons cry
   $("cry").addEventListener("click", () => {
     if (cryUrl) new Audio(cryUrl).play().catch(() => {});
   });
@@ -80,8 +77,7 @@
     $("entry-text").textContent = currentEntries[e.target.value].text;
   });
 
-  /* ---------- Rendering ---------- */
-
+//loads the pokemonds sprites and all information
   function showMessage(text, isError = false) {
     $("card").classList.add("hidden");
     const msg = $("msg");
@@ -125,7 +121,7 @@
       )
     );
 
-    // Moves (collapsed by default)
+    // Moves
     $("move-count").textContent = "(" + d.moves.length + ")";
     $("moves").replaceChildren(
       ...d.moves.map((m) => {
