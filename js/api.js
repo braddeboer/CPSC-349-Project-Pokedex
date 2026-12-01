@@ -1,17 +1,11 @@
-/*
- * api.js — the data layer.
- *
- * Everything that talks to PokéAPI lives in this file. The rest of the app
- * (app.js) never calls fetch() itself; it just asks PokeAPI.getPokemon() for a
- * clean, ready-to-render object. If you ever swap PokéAPI for your own server,
- * this is the only file that needs to change.
- */
+/* This file is used for the PokeAPI calls */
 const PokeAPI = (() => {
   const BASE = "https://pokeapi.co/api/v2";
   const cache = new Map(); // url -> promise, so repeat searches are instant
 
   class PokeAPIError extends Error {
     // code: "not_found" | "network" | "server"
+    //returns api error messages
     constructor(code, message) {
       super(message);
       this.code = code;
@@ -38,7 +32,7 @@ const PokeAPI = (() => {
     return promise;
   }
 
-  // Pokédex text arrives with hard line breaks and soft hyphens baked in.
+  // Pokédex text arrives and is cleaned up for presentation
   function cleanText(text) {
     return text
       .replace(/\u00ad\n?/g, "")
@@ -53,6 +47,7 @@ const PokeAPI = (() => {
 
   // Many games share identical entry text, so group by text and label the
   // group with the game names (e.g. "Red / Blue").
+  // handles multiple game versions entries for each individual pokemon
   function buildEntries(species) {
     const english = (species?.flavor_text_entries ?? []).filter(
       (e) => e.language.name === "en"
@@ -85,6 +80,7 @@ const PokeAPI = (() => {
       cry: p.cries?.latest || null,
       types: p.types.map((t) => t.type.name),
       // PokéAPI: height in decimetres, weight in hectograms
+      // converts information into actually useful measurements
       height: p.height / 10, // metres
       weight: p.weight / 10, // kg
       abilities: p.abilities.map((a) => ({
@@ -98,11 +94,8 @@ const PokeAPI = (() => {
       entries: buildEntries(species),
     };
   }
-
-  /**
-   * Look up a Pokémon by name or number.
-   * Resolves to a plain object (see normalize) or throws PokeAPIError.
-   */
+  
+  //searches the api for the pokemon by name or pokedex number
   async function getPokemon(query) {
     const q = String(query).trim().toLowerCase();
     if (!q) throw new PokeAPIError("not_found", "Empty search");
@@ -115,7 +108,7 @@ const PokeAPI = (() => {
     try {
       species = await request(pokemon.species.url);
     } catch {
-      /* entry text will just be empty */
+      //entry text will just be empty if error occurs
     }
 
     return normalize(pokemon, species);
