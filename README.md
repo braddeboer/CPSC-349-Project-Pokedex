@@ -1,6 +1,6 @@
-# CPSC-464-Project-Pokedex
+# CPSC-349-Project-Pokedex
 
-A custom, web-based Pokédex built for CPSC 464 (Web Front-End Engineering). Pick a Pokémon, and the site shows you its key stats, types, abilities, and artwork, all pulled live from a free public Pokémon database.
+A custom, web-based Pokédex built for CPSC 349 (Web Front-End Engineering). Pick a Pokémon, and the site shows you its key stats, types, abilities, and artwork, all pulled live from a free public Pokémon database.
 
 ---
 
@@ -114,8 +114,8 @@ We're building in small stages so there's always a working version.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/braddeboer/CPSC-464-Project-Pokedex
-cd CPSC-464-Project-Pokedex
+git clone https://github.com/braddeboer/CPSC-349-Project-Pokedex
+cd CPSC-349-Project-Pokedex
 ```
 
 ### Running the project
@@ -131,7 +131,7 @@ cd CPSC-464-Project-Pokedex
 ## Project Structure
 
 ```
-CPSC-464-Project-Pokedex/
+CPSC-349-Project-Pokedex/
 ├── README.md          # You are here
 ├── fetch_pokemon.py   # Python script: pulls and trims data from PokéAPI
 ├── index.html         # Main page
@@ -156,4 +156,4 @@ CPSC-464-Project-Pokedex/
 
 - [PokéAPI](https://pokeapi.co/) for providing free Pokémon data.
 - Pokémon and all related names and imagery are trademarks of Nintendo, Game Freak, and The Pokémon Company. This is a non-commercial student project for educational purposes and is not affiliated with or endorsed by them.
-- Built for **CPSC 464: Web Front-End Engineering**.
+- Built for **CPSC 349: Web Front-End Engineering**.
