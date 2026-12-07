@@ -1,6 +1,6 @@
-# CPSC-349-Project-Pokedex
+# CPSC-464-Project-Pokedex
 
-A custom, web-based Pokédex built for CPSC 349 (Web Front-End Engineering). Pick a Pokémon, and the site shows you its key stats, types, abilities, and artwork, all pulled live from a free public Pokémon database.
+A custom, web-based Pokédex built for CPSC 464 (Web Front-End Engineering). Pick a Pokémon, and the site shows you its key stats, types, abilities, and artwork, all pulled live from a free public Pokémon database.
 
 ---
 
@@ -114,21 +114,14 @@ We're building in small stages so there's always a working version.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/braddeboer/CPSC-349-Project-Pokedex
-cd CPSC-349-Project-Pokedex
-
-# 2. Install Python dependencies
-pip install requests
+git clone https://github.com/braddeboer/CPSC-464-Project-Pokedex
+cd CPSC-464-Project-Pokedex
 ```
 
 ### Running the project
 
 ```bash
-# Run the data script (adjust the filename to match the repo)
-python fetch_pokemon.py
-
-# Then open the front end in your browser
-# (e.g., open index.html, or use a local server)
+# Open the html file
 ```
 
 > Replace the placeholder file names above with the actual ones as the project takes shape.
@@ -138,7 +131,7 @@ python fetch_pokemon.py
 ## Project Structure
 
 ```
-CPSC-349-Project-Pokedex/
+CPSC-464-Project-Pokedex/
 ├── README.md          # You are here
 ├── fetch_pokemon.py   # Python script: pulls and trims data from PokéAPI
 ├── index.html         # Main page
@@ -155,7 +148,7 @@ CPSC-349-Project-Pokedex/
 | Name | GitHub | Role |
 |------|--------|------|
 | Alexander Sanchez | [@Alexander-Sanchez2](https://github.com/Alexander-Sanchez2) | README / documentation |
-| _Add teammates_ | | |
+| Bradley De Boer| [@braddeboer](https://github.com/braddeboer) | Software Development / Documentation |
 
 ---
 
@@ -163,4 +156,4 @@ CPSC-349-Project-Pokedex/
 
 - [PokéAPI](https://pokeapi.co/) for providing free Pokémon data.
 - Pokémon and all related names and imagery are trademarks of Nintendo, Game Freak, and The Pokémon Company. This is a non-commercial student project for educational purposes and is not affiliated with or endorsed by them.
-- Built for **CPSC 349: Web Front-End Engineering**.
+- Built for **CPSC 464: Web Front-End Engineering**.
